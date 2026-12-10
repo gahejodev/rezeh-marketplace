@@ -23,4 +23,4 @@ Only source/configuration files should be committed. Generated build output, Gra
 Open each folder separately in Flutter tooling, run `flutter pub get`, then `flutter analyze` and device builds. Current SDK constraints and dependency versions should be verified against the installed Flutter SDK.
 
 ## Status
-Recovered source baseline. Not production-ready; authentication, data synchronization, payments, security rules, and real device testing require verification.
+Original source archive located and audited. The repository still contains only a partial source recovery; see `RECOVERY_STATUS.md` and `ARCHITECTURE.md`. Not production-ready. Authentication, shared cloud synchronization, order splitting, payments, security rules, and real device testing remain unverified.

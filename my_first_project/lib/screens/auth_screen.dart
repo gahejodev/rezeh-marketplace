@@ -26,17 +26,14 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
-    setState(() => _isLoading = true);
-    // Demo-only authentication: any non-empty email/password proceeds.
-    Future.delayed(const Duration(seconds: 1), () {
-      if (mounted) {
-        setState(() => _isLoading = false);
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const MainNavigation()),
-        );
-      }
-    });
+    // Fail closed: this recovered prototype has no configured identity provider.
+    // Never treat arbitrary non-empty credentials as a successful sign-in.
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Sign-in is not connected yet. Use “Skip for now” to explore demo screens.'),
+        backgroundColor: Colors.deepOrange,
+      ),
+    );
   }
 
   @override

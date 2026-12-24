@@ -42,3 +42,9 @@ See `ARCHITECTURE.md`. Merchants manage stock, preparation, packaging, riders an
 - Hardened the checked-in customer auth screen: arbitrary non-empty email/password values no longer navigate into the app as if authentication succeeded. Guest/demo browsing remains available through the explicit “Skip for now” action.
 - The hard-coded Windows JSON bridge and demo order flow remain unresolved. Do not represent checkout as a real order until a shared backend and trusted order API are implemented.
 - No Firebase project ID, Auth setup, Firestore rules, payment sandbox or payout provider was inferred or fabricated.
+
+
+## Checkout safety correction — 24 December 2026
+- Replaced the customer repository's local Windows-file order writer with a fail-closed checkout method. Empty carts are rejected; non-empty checkout now raises an explicit unsupported-backend error rather than writing a pretend local order or swallowing storage failures.
+- This prevents the repository service from claiming an order was placed when no shared backend exists. The restored checkout UI still needs review to ensure it catches and displays this error without clearing the cart or showing a success screen.
+- This is a safety stop, not a completed checkout implementation. Configure and test a shared authenticated backend before enabling real orders.

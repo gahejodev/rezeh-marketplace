@@ -35,3 +35,10 @@ See `ARCHITECTURE.md`. Merchants manage stock, preparation, packaging, riders an
 - Customer/admin cloud sync: not implemented
 - Production authentication/security/payment/settlements: not implemented
 - Production readiness: no
+
+## Follow-up audit — 24 December 2026
+- Re-confirmed that the original `Rezeh.zip` archive is present in the user's Library (359,760,488 bytes). The archive contains 1,384 entries; only original Dart source/test files are candidates for restoration. Generated build output, caches and platform plugin symlinks must stay excluded.
+- Compared the archive with the current GitHub tree. Nineteen original Dart files are absent from the repository: 17 under the customer project and 2 under the admin project. The customer app's reachable import graph is incomplete, so the checked-in customer app is not currently a self-contained build.
+- Hardened the checked-in customer auth screen: arbitrary non-empty email/password values no longer navigate into the app as if authentication succeeded. Guest/demo browsing remains available through the explicit “Skip for now” action.
+- The hard-coded Windows JSON bridge and demo order flow remain unresolved. Do not represent checkout as a real order until a shared backend and trusted order API are implemented.
+- No Firebase project ID, Auth setup, Firestore rules, payment sandbox or payout provider was inferred or fabricated.

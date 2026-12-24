@@ -83,40 +83,17 @@ class DataRepository extends ChangeNotifier {
     _stores = [Store(id: 's1', name: 'Rezeh Test Shop', category: 'Fast Food', rating: '4.8', deliveryTime: '20 min', menu: [_products[0]])];
   }
 
+  /// Checkout is deliberately disabled until a trusted shared backend exists.
+  /// The previous implementation wrote to a developer-specific Windows path,
+  /// swallowed write failures, and could make the UI appear to accept an order.
+  /// Never create a local/demo order and report it as a real marketplace order.
   Future<void> placeOrder(List<CartItem> items, double total, String paymentMethod) async {
-    try {
-      final file = File(_sharedPath);
-      Map<String, dynamic> data = {'merchants': [], 'products': [], 'orders': []};
-      if (await file.exists()) {
-        final content = await file.readAsString();
-        if (content.isNotEmpty) data = jsonDecode(content);
-      }
-
-      final List orders = data['orders'] ?? [];
-      final newOrder = {
-        'id': 'REZ${DateTime.now().millisecondsSinceEpoch % 10000}',
-        'customerName': 'Customer_Guest',
-        'items': items.map((item) => {
-          'name': item.product.name,
-          'price': item.product.price,
-          'quantity': item.quantity,
-          'merchantId': 'M-1',
-        }).toList(),
-        'total': total,
-        'paymentMethod': paymentMethod,
-        'status': 'Pending',
-        'timestamp': DateTime.now().toIso8601String(),
-      };
-
-      orders.add(newOrder);
-      data['orders'] = orders;
-      await file.writeAsString(jsonEncode(data));
-      _orders = orders;
-      notifyListeners();
-      debugPrint('REZEH LOG: Order placed and saved to shared database.');
-    } catch (e) {
-      debugPrint('Error placing order: $e');
+    if (items.isEmpty) {
+      throw ArgumentError('Cannot place an order with an empty cart.');
     }
+    throw UnsupportedError(
+      'Checkout is temporarily unavailable: Rezeh has no configured shared order backend yet.',
+    );
   }
 
   bool _isProductFromMerchant(String pId, String mId, List raw) {
